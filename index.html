@@ -887,9 +887,89 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- ================= IMAGE POPUP END ================= -->
 	
 
-<div id="omni-widget-component" style={{ width: "70%", height: "500px" }}></div>
+<style>
+  #omni-open-widget-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #43a047 100%);
+    color: #ffffff;
+    font-family: "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(27, 94, 32, 0.35), 0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
 
-<script id="omnidimension-web-widget" async src="https://omnidim.io/web_widget.js?secret_key=00528705959afef8a0e117f8dfa14c65" ></script>
+  #omni-open-widget-btn::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c8e6c9;
+    box-shadow: 0 0 0 0 rgba(200, 230, 201, 0.75);
+    animation: omni-pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  #omni-open-widget-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(27, 94, 32, 0.45), 0 4px 10px rgba(0, 0, 0, 0.16);
+    filter: brightness(1.05);
+  }
+
+  #omni-open-widget-btn:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  #omni-open-widget-btn:focus-visible {
+    outline: 3px solid #a5d6a7;
+    outline-offset: 3px;
+  }
+
+  @keyframes omni-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(200, 230, 201, 0.75);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(200, 230, 201, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(200, 230, 201, 0);
+    }
+  }
+
+  @media (max-width: 480px) {
+    #omni-open-widget-btn {
+      right: 14px;
+      bottom: 14px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      max-width: calc(100vw - 28px);
+    }
+  }
+</style>
+
+<button id="omni-open-widget-btn" type="button">
+  किसान मित्र GKMS, AMFU Kanpur
+</button>
+
+<script
+  id="omnidimension-web-widget"
+  async
+  src="https://omnidim.io/web_widget.js?secret_key=00528705959afef8a0e117f8dfa14c65"
+></script>
+
 
 </body>
 		 
