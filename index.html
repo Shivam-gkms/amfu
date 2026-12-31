@@ -961,12 +961,17 @@ document.addEventListener("DOMContentLoaded", function () {
 </style>
 
 <button id="omni-open-widget-btn" type="button">
-  किसान मित्र GKMS, AMFU Kanpur
-</button>
+    किसान मित्र GKMS, AMFU Kanpur
+  </button>
 
-<script id="omnidimension-web-widget" async src="https://omnidim.io/web_widget.js?secret_key=00528705959afef8a0e117f8dfa14c65" ></script>
+  <!-- Used only if widgetType is "voice" and voiceWidgetStyle is "component" -->
+  <div id="omni-widget-component"></div>
 
-
+  <script
+    id="omnidimension-web-widget"
+    async
+    src="https://omnidim.io/web_widget.js?secret_key=00528705959afef8a0e117f8dfa14c65"
+  ></script>
 </body>
 		 
 </html>
